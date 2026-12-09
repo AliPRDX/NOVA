@@ -12,8 +12,6 @@
 #include <algorithm>
 #include <sys/stat.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include <thread>
 #include <chrono>
 #include <csignal>
@@ -21,7 +19,6 @@
 #include <readline/history.h>
 using namespace std;
 
-vector<string> commandHistory;
 // ==========================================
 //              MESSAGE SYSTEM
 // ==========================================
@@ -59,8 +56,54 @@ void loading(string message)
 
     cout << "\033[0m" << endl;
 }
+// ==========================================
+//              COMMAND EXECUTION
+// ==========================================
+void runCommand(vector<string> &cmd)
+{
+    vector<char *> argv;
+    for (auto &a : cmd)
+        argv.push_back((char *)a.c_str());
+    argv.push_back(nullptr);
+
+    execvp(argv[0], argv.data());
+    cerr << "Command not found: " << argv[0] << endl;
+    _exit(127);
+}
+// ==========================================
+//              PIPE EXECUTION
+// ==========================================
+void runPipe(vector<string> &left, vector<string> &right)
+{
+    int fds[2];
+    pipe(fds);
+
+    pid_t p1 = fork();
+    if (p1 == 0)
+    {
+        dup2(fds[1], 1);
+        close(fds[0]);
+        close(fds[1]);
+        runCommand(left);
+    }
+
+    pid_t p2 = fork();
+    if (p2 == 0)
+    {
+        dup2(fds[0], 0);
+        close(fds[0]);
+        close(fds[1]);
+        runCommand(right);
+    }
+
+    close(fds[0]);
+    close(fds[1]);
+    waitpid(p1, nullptr, 0);
+    waitpid(p2, nullptr, 0);
+}
 int main()
 {
+
     signal(SIGINT, SIG_IGN);
     // ==========================================
     //              WELCOME SCREEN
@@ -97,6 +140,9 @@ int main()
     cout << "  ╚══════════════════════════════════════════════╝\n";
 
     cout << "\033[0m\n";
+    // ==========================================
+    //              HISTORY INITIALIZATION
+    // ==========================================
     const char *homeDir = getenv("HOME");
     string histFile = homeDir ? string(homeDir) + "/.NOVA_history"
                               : ".NOVA_history";
@@ -104,7 +150,9 @@ int main()
     read_history(histFile.c_str());
     while (true)
     {
-
+        // ==========================================
+        //              PROMPT INFORMATION
+        // ==========================================
         char cwd[1024];
         string dir = "?";
         if (getcwd(cwd, sizeof(cwd)) != nullptr)
@@ -122,7 +170,9 @@ int main()
         string username = getpwuid(getuid())->pw_name;
         cout << "\033[1;32m┌──(\033[1;36m" << username << "㉿NOVA\033[1;32m)-[\033[1;37m"
              << dir << "\033[1;32m]\n";
-
+        // ==========================================
+        //              INPUT HANDLING
+        // ==========================================
         cout << flush;
 
         char *input = readline("\001\033[1;32m\002└─$ \001\033[0m\002");
@@ -132,7 +182,9 @@ int main()
             cout << endl;
             break;
         }
-
+        // ==========================================
+        //              INPUT PROCESSING
+        // ==========================================
         string line = input;
         free(input);
 
@@ -149,7 +201,25 @@ int main()
 
         if (args.empty())
             continue;
-        commandHistory.push_back(line);
+        // ==========================================
+        //              PIPE HANDLING
+        // ==========================================
+        auto it = find(args.begin(), args.end(), "|");
+        if (it != args.end())
+        {
+            vector<string> left(args.begin(), it);
+            vector<string> right(it + 1, args.end());
+
+            if (left.empty() || right.empty())
+                error("Syntax error near '|'");
+            else
+                runPipe(left, right);
+
+            continue;
+        }
+        // ==========================================
+        //              COMMAND SETUP
+        // ==========================================
         string command = args[0];
         bool hasRedirect = find(args.begin(), args.end(), ">") != args.end() ||
                            find(args.begin(), args.end(), ">>") != args.end() ||
@@ -180,7 +250,7 @@ int main()
         // ==========================================
         //              pwd
         // ==========================================
-        else if (command == "pwd")
+        else if (command == "pwd" && !hasRedirect)
         {
             char cwd[1024];
             if (getcwd(cwd, sizeof(cwd)) != nullptr)
@@ -373,6 +443,9 @@ int main()
         {
             system("clear");
         }
+        // ==========================================
+        //              echo
+        // ==========================================
         else if (command == "echo" && !hasRedirect)
         {
             for (size_t i = 1; i < args.size(); i++)
@@ -388,8 +461,16 @@ int main()
         // ==========================================
         else if (command == "history")
         {
-            for (size_t i = 0; i < commandHistory.size(); i++)
-                cout << " " << i + 1 << "  " << commandHistory[i] << endl;
+            HIST_ENTRY **entries = history_list();
+
+            if (entries)
+            {
+                for (int i = 0; entries[i] != nullptr; i++)
+                {
+                    cout << " " << i + 1 << "  "
+                         << entries[i]->line << endl;
+                }
+            }
         }
         // ==========================================
         //              help
@@ -433,7 +514,15 @@ int main()
             cout << "  \033[1;32mfork      \033[0m Create a child process\n";
             cout << "  \033[1;32mneofetch  \033[0m Display system information\n";
             cout << "  \033[1;32mhistory   \033[0m Show command history\n";
+            cout << "\n\033[1;33m";
+            cout << "  SHELL FEATURES\n";
+            cout << "\033[0m";
 
+            cout << "  \033[1;32mPipes     \033[0m Connect commands using | \n";
+            cout << "  \033[1;32m>         \033[0m Redirect output to a file\n";
+            cout << "  \033[1;32m>>        \033[0m Append output to a file\n";
+            cout << "  \033[1;32m<         \033[0m Read input from a file\n";
+            cout << "  \033[1;32mExternal  \033[0m Execute system commands\n";
             cout << "\033[1;36m";
             cout << "\n  ╠══════════════════════════════════════════════╣\n";
             cout << "  ║                 NOVA v1.0 - C++              ║\n";
@@ -516,6 +605,9 @@ int main()
         {
             break;
         }
+        // ==========================================
+        //         EXTERNAL COMMAND EXECUTION
+        // ==========================================
         else
         {
             pid_t pid = fork();
@@ -529,7 +621,9 @@ int main()
                 for (size_t i = 0; i < args.size(); i++)
                 {
                     string op = args[i];
-
+                    // ==========================================
+                    //               I/O REDIRECTION
+                    // ==========================================
                     if (op == ">" || op == ">>" || op == "<")
                     {
 
