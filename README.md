@@ -1,122 +1,199 @@
-<div align="center">
-
- _   _  ____  _   _   _
-| \ | |/ __ \| \ | | / \
-|  \| | |  | |  \| |/ _ \
-| |\  | |__| | |\  / ___ \
-|_| \_|\____/|_| \/_/   \_\
-
 # NOVA
 
-*A custom Linux shell written in C++*
+### Custom Linux Shell | C++
 
+NOVA is a custom Linux shell developed in C++. It provides a command-line interface with built-in commands, external command execution, process management, file system operations, and essential shell features.
 
-
-!C++
-
-
-
-
-!Platform
-
-
-
-
-!License
-
-
-
-</div>
+The project is designed to explore Linux system programming concepts such as process creation, inter-process communication, system calls, and command execution.
 
 ---
 
-## About
-
-NOVA is a lightweight interactive shell built from scratch in C++ using low-level POSIX system calls (fork, execvp, pipe, dup2, waitpid). It features a Kali-style colored prompt, built-in file system commands, pipes, I/O redirection, and persistent command history powered by GNU Readline.
-
 ## Features
 
-- 🎨 Colored two-line prompt showing user and current directory (with ~ shortening)
-- 📁 Built-in file system commands with colored status messages
-- 🔗 Pipes between two commands (cmd1 | cmd2)
-- 📤 I/O redirection: >, >>, <
-- 🕘 Persistent command history saved to ~/.NOVA_history
-- ⌨️ Arrow-key history navigation and Tab completion via Readline
-- 🖥️ neofetch-style system information display
-- 🚀 Runs any external system command via execvp
-- 🛡️ Ctrl+C stops the running command without closing the shell
+- **Custom Terminal Interface** – A colorful terminal with a custom NOVA welcome screen and prompt.
+- **Built-in Commands** – Native commands for file and directory management.
+- **External Command Execution** – Execute Linux commands using `execvp()`.
+- **Process Management** – Create and manage child processes using `fork()`.
+- **Pipe Support** – Connect two commands using `|`.
+- **I/O Redirection** – Support for input and output redirection.
+- **Command History** – Save and browse previously executed commands.
+- **System Information** – Display system details with the `neofetch` command.
+- **Command Autocompletion** – Use Tab to complete file names.
+- **Colored Output** – Different colors for success, error, and information messages.
+
+---
 
 ## Built-in Commands
 
-| Category | Command | Description |
-|----------|---------|-------------|
-| Basic | help | Show available commands |
-| | clear | Clear the terminal screen |
-| | echo | Display text |
-| | pwd | Show current directory |
-| | exit | Exit NOVA |
-| File System | ls [path] | List directory contents (colored) |
-| | cd [path] | Change directory (defaults to $HOME) |
-| | touch | Create one or more files |
-| | mkdir | Create one or more directories |
-| | rm | Remove files |
-| | rmdir | Remove empty directories |
-| System | fork | Demonstrate creating a child process |
-| | neofetch | Display system information |
-| | history | Show command history |
+| Command | Description |
+|---|---|
+| `help` | Display available commands |
+| `clear` | Clear the terminal screen |
+| `echo` | Display text |
+| `pwd` | Show the current directory |
+| `cd` | Change the current directory |
+| `ls` | List directory contents |
+| `touch` | Create files |
+| `mkdir` | Create directories |
+| `rm` | Remove files |
+| `rmdir` | Remove directories |
+| `fork` | Create a child process |
+| `history` | Display command history |
+| `neofetch` | Display system information |
+| `exit` | Exit NOVA |
 
-## Requirements
+---
 
-- Linux
-- g++ with C++17 support
-- GNU Readline development library
+## Shell Features
 
-On Debian / Ubuntu / Kali:
+### 1. External Command Execution
 
-sudo apt install g++ libreadline-dev
+NOVA can execute external Linux commands using `execvp()`.
 
-On Fedora:
+Examples:
 
-sudo dnf install gcc-c++ readline-devel
+```bash
+whoami
+uname -a
+date
+ps
+```
 
-On Arch:
+### 2. Pipes
 
-sudo pacman -S gcc readline
+Connect the output of one command to the input of another using `|`.
 
-## Installation
+```bash
+ls | grep cpp
+```
 
-git clone https://github.com/aliprdx/NOVA.git
-cd NOVA
-g++ -std=c++17 NOVA.cpp -o nova -lreadline
-./nova
+### 3. I/O Redirection
 
-## Usage Examples
+NOVA supports three types of I/O redirection:
 
-# Pipes
-ls -l | grep .cpp
+**Output Redirection (`>`):**
 
-# Output redirection
-date > today.txt
-echo hello >> log.txt
+```bash
+ls > files.txt
+```
 
-# Input redirection
+**Append Output (`>>`):**
+
+```bash
+echo Hello >> output.txt
+```
+
+**Input Redirection (`<`):**
+
+```bash
 sort < names.txt
+```
 
-# Built-ins
-mkdir projects
-cd projects
-touch main.cpp notes.txt
-neofetch
+### 4. Command History
+
+NOVA stores command history in:
+
+```bash
+~/.NOVA_history
+```
+
+Use the following shortcuts:
+
+- `Up Arrow` – Previous command
+- `Down Arrow` – Next command
+
+### 5. System Information
+
+Use `neofetch` to display information about your Linux system, including:
+
+- Username
+- Hostname
+- Operating System
+- Kernel Version
+- Architecture
+- Current Directory
+
+---
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
-|----------|--------|
-| Ctrl+D | Exit NOVA |
-| Ctrl+C | Stop the running command |
-| ↑ / ↓ | Browse command history |
-| Tab | Auto-complete file names |
+|---|---|
+| `Ctrl + C` | Stop the running command |
+| `Ctrl + D` | Exit NOVA |
+| `Tab` | Autocomplete file names |
+| `Up / Down` | Navigate command history |
+
+---
+
+## Requirements
+
+Before building NOVA, make sure you have:
+
+- Linux Operating System
+- C++ Compiler (G++)
+- GNU Readline Library
+
+### Install Dependencies
+
+For Ubuntu / Debian:
+
+```bash
+sudo apt update
+sudo apt install g++ libreadline-dev
+```
+
+---
+
+## Installation
+
+**1. Clone the repository:**
+
+```bash
+git clone https://github.com/AliPRDX/NOVA.git
+```
+
+**2. Navigate to the project directory:**
+
+```bash
+cd NOVA
+```
+
+**3. Compile the project:**
+
+```bash
+g++ NOVA.cpp -o nova -lreadline
+```
+
+**4. Run NOVA:**
+
+```bash
+./nova
+```
+
+---
+
+## Project Structure
+
+```text
+NOVA/
+│
+├── NOVA.cpp
+└── README.md
+```
+
+---
+
+## Technologies Used
+
+- **C++**
+- **Linux System Calls**
+- **POSIX API**
+- **GNU Readline**
+- **Linux Process Management**
+
+---
 
 ## License
 
-This project is licensed under the MIT License.
+This project is open-source and available for educational and development purposes.
