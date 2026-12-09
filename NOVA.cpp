@@ -523,6 +523,20 @@ int main()
             cout << "  \033[1;32m>>        \033[0m Append output to a file\n";
             cout << "  \033[1;32m<         \033[0m Read input from a file\n";
             cout << "  \033[1;32mExternal  \033[0m Execute system commands\n";
+            cout << "\n\033[1;33m";
+            cout << "  KEYBOARD SHORTCUTS\n";
+            cout << "\033[0m";
+
+            cout << "  \033[1;32mCtrl+D    \033[0m Exit NOVA\n";
+            cout << "  \033[1;32mCtrl+C    \033[0m Stop running command (NOVA stays open)\n";
+            cout << "  \033[1;32mUp/Down   \033[0m Browse command history\n";
+            cout << "  \033[1;32mTab       \033[0m Auto-complete file names\n";
+
+            cout << "\n\033[1;33m";
+            cout << "  NOTES\n";
+            cout << "\033[0m";
+
+            cout << "  \033[1;32m*         \033[0m History is saved in ~/.NOVA_history\n";
             cout << "\033[1;36m";
             cout << "\n  ╠══════════════════════════════════════════════╣\n";
             cout << "  ║                 NOVA v1.0 - C++              ║\n";

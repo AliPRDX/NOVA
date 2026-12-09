@@ -1,14 +1,30 @@
 <div align="center">
 
+ _   _  ____  _   _   _
+| \ | |/ __ \| \ | | / \
+|  \| | |  | |  \| |/ _ \
+| |\  | |__| | |\  / ___ \
+|_| \_|\____/|_| \/_/   \_\
+
 # NOVA
 
-### A little shell, built from scratch.
+*A custom Linux shell written in C++*
 
-**A custom Linux shell written in C++**
 
-[![Language](https://img.shields.io/badge/Language-C%2B%2B-blue.svg)](https://en.cppreference.com/)
-[![Platform](https://img.shields.io/badge/Platform-Linux-green.svg)](https://www.kernel.org/)
-[![Version](https://img.shields.io/badge/Version-1.0-brightgreen.svg)]()
+
+!C++
+
+
+
+
+!Platform
+
+
+
+
+!License
+
+
 
 </div>
 
@@ -16,112 +32,91 @@
 
 ## About
 
-NOVA is a small custom Linux shell written in C++.
+NOVA is a lightweight interactive shell built from scratch in C++ using low-level POSIX system calls (fork, execvp, pipe, dup2, waitpid). It features a Kali-style colored prompt, built-in file system commands, pipes, I/O redirection, and persistent command history powered by GNU Readline.
 
 ## Features
 
-- **Custom Terminal Interface** – A clean, colored prompt with username and current directory.
-- **Command Execution** – Run external Linux programs using `fork()` and `execvp()`.
-- **File Management** – Create, remove, and manage files and directories.
-- **Command History** – Keep track of previously entered commands using GNU Readline.
-- **Input & Output Redirection** – Supports `<`, `>` and `>>`.
-- **System Information** – Display system details through the built-in `neofetch` command.
-- **Process Management** – Create and manage child processes using `fork()`.
-- **Built-in Commands** – A collection of useful commands for everyday terminal operations.
+- 🎨 Colored two-line prompt showing user and current directory (with ~ shortening)
+- 📁 Built-in file system commands with colored status messages
+- 🔗 Pipes between two commands (cmd1 | cmd2)
+- 📤 I/O redirection: >, >>, <
+- 🕘 Persistent command history saved to ~/.NOVA_history
+- ⌨️ Arrow-key history navigation and Tab completion via Readline
+- 🖥️ neofetch-style system information display
+- 🚀 Runs any external system command via execvp
+- 🛡️ Ctrl+C stops the running command without closing the shell
 
-## Commands
+## Built-in Commands
 
-| Command | Description |
-|:---|:---|
-| `help` | Display available commands |
-| `clear` | Clear the terminal |
-| `echo` | Print text |
-| `pwd` | Show current directory |
-| `cd` | Change directory |
-| `ls` | List directory contents |
-| `touch` | Create files |
-| `mkdir` | Create directories |
-| `rm` | Remove files |
-| `rmdir` | Remove directories |
-| `history` | Show command history |
-| `fork` | Create a child process |
-| `neofetch` | Display system information |
-| `exit` | Exit NOVA |
+| Category | Command | Description |
+|----------|---------|-------------|
+| Basic | help | Show available commands |
+| | clear | Clear the terminal screen |
+| | echo | Display text |
+| | pwd | Show current directory |
+| | exit | Exit NOVA |
+| File System | ls [path] | List directory contents (colored) |
+| | cd [path] | Change directory (defaults to $HOME) |
+| | touch | Create one or more files |
+| | mkdir | Create one or more directories |
+| | rm | Remove files |
+| | rmdir | Remove empty directories |
+| System | fork | Demonstrate creating a child process |
+| | neofetch | Display system information |
+| | history | Show command history |
 
-NOVA also supports running external Linux commands.
+## Requirements
+
+- Linux
+- g++ with C++17 support
+- GNU Readline development library
+
+On Debian / Ubuntu / Kali:
+
+sudo apt install g++ libreadline-dev
+
+On Fedora:
+
+sudo dnf install gcc-c++ readline-devel
+
+On Arch:
+
+sudo pacman -S gcc readline
 
 ## Installation
 
-### Requirements
-
-- Linux
-- C++ compiler (G++)
-- GNU Readline library
-
-### Clone the repository
-
-```bash
-git clone https://github.com/AliPRDX/NOVA.git
+git clone https://github.com/aliprdx/NOVA.git
 cd NOVA
-```
-
-### Install dependencies
-
-On Ubuntu / Debian:
-
-```bash
-sudo apt update
-sudo apt install g++ libreadline-dev
-```
-
-### Compile
-
-Assuming the source file is named `main.cpp`:
-
-```bash
-g++ main.cpp -o nova -std=c++17 -lreadline -pthread
-```
-
-### Run
-
-```bash
+g++ -std=c++17 NOVA.cpp -o nova -lreadline
 ./nova
-```
 
-## Redirection
+## Usage Examples
 
-NOVA supports basic input and output redirection.
+# Pipes
+ls -l | grep .cpp
 
-```bash
-echo Hello NOVA > output.txt
-```
+# Output redirection
+date > today.txt
+echo hello >> log.txt
 
-Append output to a file:
+# Input redirection
+sort < names.txt
 
-```bash
-echo Hello again >> output.txt
-```
+# Built-ins
+mkdir projects
+cd projects
+touch main.cpp notes.txt
+neofetch
 
-Read input from a file:
+## Keyboard Shortcuts
 
-```bash
-cat < output.txt
-```
+| Shortcut | Action |
+|----------|--------|
+| Ctrl+D | Exit NOVA |
+| Ctrl+C | Stop the running command |
+| ↑ / ↓ | Browse command history |
+| Tab | Auto-complete file names |
 
-## Built With
+## License
 
-- **C++** – Main programming language.
-- **Linux System Calls** – Process creation and file system operations.
-- **GNU Readline** – Command input and history management.
-
----
-
-<div align="center">
-
-**NOVA v1.0**
-
-Built with C++ on Linux.
-
-*Learning by building.*
-
-</div>
+This project is licensed under the MIT License.
