@@ -1,56 +1,86 @@
-# NOVA
+<div align="center">
 
-### Custom Linux Shell | C++
+# ⚡ NOVA
 
-NOVA is a custom Linux shell developed in C++. It provides a command-line interface with built-in commands, external command execution, process management, file system operations, and essential shell features.
+### A Custom Linux Shell Written in C++
 
-The project is designed to explore Linux system programming concepts such as process creation, inter-process communication, system calls, and command execution.
+<img src="https://img.shields.io/badge/Language-C++-blue?style=for-the-badge&logo=cplusplus&logoColor=white">
+<img src="https://img.shields.io/badge/Platform-Linux-green?style=for-the-badge&logo=linux&logoColor=white">
+<img src="https://img.shields.io/badge/Version-1.0-cyan?style=for-the-badge">
+<img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge">
 
----
+<br>
 
-## Features
+**A lightweight custom shell designed to explore Linux system programming.**
 
-- **Custom Terminal Interface** – A colorful terminal with a custom NOVA welcome screen and prompt.
-- **Built-in Commands** – Native commands for file and directory management.
-- **External Command Execution** – Execute Linux commands using `execvp()`.
-- **Process Management** – Create and manage child processes using `fork()`.
-- **Pipe Support** – Connect two commands using `|`.
-- **I/O Redirection** – Support for input and output redirection.
-- **Command History** – Save and browse previously executed commands.
-- **System Information** – Display system details with the `neofetch` command.
-- **Command Autocompletion** – Use Tab to complete file names.
-- **Colored Output** – Different colors for success, error, and information messages.
+[Features](#-features) • [Commands](#-built-in-commands) • [Installation](#-installation) • [Usage](#-usage)
+
+</div>
 
 ---
 
-## Built-in Commands
+## 🖥️ About
+
+**NOVA** is a custom Linux shell developed in C++ that provides an interactive command-line environment with built-in commands, external command execution, process management, and file system operations.
+
+The project focuses on fundamental Linux system programming concepts, including process creation, system calls, inter-process communication, and command execution.
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|:---|:---|
+| 🎨 Custom Interface | Colored terminal with a custom NOVA prompt |
+| ⚙️ Command Execution | Execute external Linux commands |
+| 🔀 Pipe Support | Connect two commands using pipes |
+| 📂 File Management | Create, remove, and manage files and directories |
+| 🔁 I/O Redirection | Input, output, and append redirection |
+| 🧬 Process Management | Create child processes using `fork()` |
+| 📜 Command History | Save and navigate command history |
+| 🔍 System Information | Display system information using `neofetch` |
+| ⌨️ Auto-completion | Tab-based filename completion |
+
+---
+
+## 📌 Built-in Commands
+
+### Basic Commands
 
 | Command | Description |
-|---|---|
+|:---|:---|
 | `help` | Display available commands |
-| `clear` | Clear the terminal screen |
+| `clear` | Clear terminal screen |
 | `echo` | Display text |
-| `pwd` | Show the current directory |
-| `cd` | Change the current directory |
+| `pwd` | Show current directory |
+| `exit` | Exit NOVA |
+
+### File System Commands
+
+| Command | Description |
+|:---|:---|
 | `ls` | List directory contents |
+| `cd` | Change directory |
 | `touch` | Create files |
 | `mkdir` | Create directories |
 | `rm` | Remove files |
 | `rmdir` | Remove directories |
+
+### System Commands
+
+| Command | Description |
+|:---|:---|
 | `fork` | Create a child process |
-| `history` | Display command history |
 | `neofetch` | Display system information |
-| `exit` | Exit NOVA |
+| `history` | Show command history |
 
 ---
 
-## Shell Features
+## 🔧 Shell Capabilities
 
 ### 1. External Command Execution
 
-NOVA can execute external Linux commands using `execvp()`.
-
-Examples:
+NOVA executes external Linux commands using `execvp()`.
 
 ```bash
 whoami
@@ -61,29 +91,27 @@ ps
 
 ### 2. Pipes
 
-Connect the output of one command to the input of another using `|`.
+Connect the output of one command to the input of another.
 
 ```bash
 ls | grep cpp
 ```
 
-### 3. I/O Redirection
+### 3. Input / Output Redirection
 
-NOVA supports three types of I/O redirection:
-
-**Output Redirection (`>`):**
+**Output Redirection**
 
 ```bash
 ls > files.txt
 ```
 
-**Append Output (`>>`):**
+**Append Output**
 
 ```bash
 echo Hello >> output.txt
 ```
 
-**Input Redirection (`<`):**
+**Input Redirection**
 
 ```bash
 sort < names.txt
@@ -91,20 +119,17 @@ sort < names.txt
 
 ### 4. Command History
 
-NOVA stores command history in:
+NOVA automatically saves command history to:
 
 ```bash
 ~/.NOVA_history
 ```
 
-Use the following shortcuts:
-
-- `Up Arrow` – Previous command
-- `Down Arrow` – Next command
+Navigate through previous commands using the Up and Down arrow keys.
 
 ### 5. System Information
 
-Use `neofetch` to display information about your Linux system, including:
+Run `neofetch` to display:
 
 - Username
 - Hostname
@@ -112,60 +137,57 @@ Use `neofetch` to display information about your Linux system, including:
 - Kernel Version
 - Architecture
 - Current Directory
+- NOVA Version
 
 ---
 
-## Keyboard Shortcuts
+## ⌨️ Keyboard Shortcuts
 
 | Shortcut | Action |
-|---|---|
-| `Ctrl + C` | Stop the running command |
+|:---|:---|
+| `Ctrl + C` | Interrupt running command |
 | `Ctrl + D` | Exit NOVA |
-| `Tab` | Autocomplete file names |
-| `Up / Down` | Navigate command history |
+| `Tab` | Filename auto-completion |
+| `↑ / ↓` | Navigate command history |
 
 ---
 
-## Requirements
+## 🚀 Installation
 
-Before building NOVA, make sure you have:
+### Requirements
 
 - Linux Operating System
-- C++ Compiler (G++)
+- G++ Compiler
 - GNU Readline Library
 
 ### Install Dependencies
 
-For Ubuntu / Debian:
+**Ubuntu / Debian**
 
 ```bash
 sudo apt update
 sudo apt install g++ libreadline-dev
 ```
 
----
-
-## Installation
-
-**1. Clone the repository:**
+### Clone Repository
 
 ```bash
 git clone https://github.com/AliPRDX/NOVA.git
 ```
 
-**2. Navigate to the project directory:**
+### Navigate to Project
 
 ```bash
 cd NOVA
 ```
 
-**3. Compile the project:**
+### Compile
 
 ```bash
 g++ NOVA.cpp -o nova -lreadline
 ```
 
-**4. Run NOVA:**
+### Run
 
 ```bash
 ./nova
@@ -173,27 +195,38 @@ g++ NOVA.cpp -o nova -lreadline
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 NOVA/
 │
 ├── NOVA.cpp
+│
 └── README.md
 ```
 
 ---
 
-## Technologies Used
+## 🛠️ Technologies
 
-- **C++**
-- **Linux System Calls**
-- **POSIX API**
-- **GNU Readline**
-- **Linux Process Management**
+- **C++** — Core programming language
+- **POSIX API** — Linux system interfaces
+- **GNU Readline** — Input handling and command history
+- **Linux System Calls** — Process and file management
+- **execvp()** — External command execution
+- **fork()** — Process creation
+- **pipe()** — Inter-process communication
 
 ---
 
-## License
+<div align="center">
 
-This project is open-source and available for educational and development purposes.
+### ⚡ NOVA v1.0
+
+**Built with C++ on Linux**
+
+<br>
+
+⭐ If you find this project interesting, consider giving it a star!
+
+</div>
